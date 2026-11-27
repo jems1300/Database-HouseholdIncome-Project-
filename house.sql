@@ -5,13 +5,13 @@ DROP TABLE IF EXISTS households;
 DROP TABLE IF EXISTS income_brackets;
 DROP TABLE IF EXISTS neighborhood_benchmarks;
 
-CREATE TABLE neighborhood_benchmarks (
+CREATE TABLE IF NOT EXISTS neighborhood_benchmarks (
   zip TEXT PRIMARY KEY, -- Primary key that will get ref later 
   area_average_income REAL NOT NULL -- REAL tells this database to store dec num. NOT NULL means its required 
   ); 
  -- First bubble up above ALTER
  
- CREATE TABLE income_brackets (
+ CREATE TABLE IF NOT EXISTS income_brackets (
    bracket_id INTEGER PRIMARY KEY AUTOINCREMENT, -- autoincrements just automaticlalu updates the ID ALTER
    bracket_name TEXT NOT NULL,
    min_income REAL NOT NULL, 
@@ -19,7 +19,7 @@ CREATE TABLE neighborhood_benchmarks (
    is_median_threshold BOOLEAN DEFAULT 0 
   ); 
   
-  CREATE TABLE households (
+  CREATE TABLE IF NOT EXISTS households (
     household_id INTEGER PRIMARY KEY AUTOINCREMENT, 
     bracket_id INTEGER, 
     zip TEXT, 
@@ -30,7 +30,7 @@ CREATE TABLE neighborhood_benchmarks (
     FOREIGN KEY (zip) REFERENCES neighborhood_benchmarks(zip)
    ); 
    
-   CREATE TABLE opportunity_resources (
+   CREATE TABLE IF NOT EXISTS opportunity_resources (
      opportunity_id INTEGER PRIMARY KEY AUTOINCREMENT, 
      resource_name TEXT NOT NULL, 
      category TEXT NOT NULL, 
@@ -39,7 +39,7 @@ CREATE TABLE neighborhood_benchmarks (
      barrier_description TEXT NOT NULL 
    ); 
     
-   CREATE TABLE household_barrier_log (
+   CREATE TABLE IF NOT EXISTS household_barrier_log (
      log_id INTEGER PRIMARY KEY AUTOINCREMENT,
      household_id INTEGER, 
      opportunity_id INTEGER,

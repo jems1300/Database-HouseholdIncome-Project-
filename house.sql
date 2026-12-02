@@ -107,6 +107,8 @@ CREATE TABLE IF NOT EXISTS household_barrier_log (
   FOREIGN KEY (opportunity_id) REFERENCES opportunity_resources(opportunity_id)
 );
 
+-- All that we're really missing is the CRUDS 
+
 INSERT INTO household_barrier_log (household_id, opportunity_id, access_status) VALUES
   (1, 1, 'Blocked'),
   (2, 1, 'Eligible'),
@@ -117,4 +119,18 @@ INSERT INTO household_barrier_log (household_id, opportunity_id, access_status) 
   (10, 2, 'Waitlisted'),
   (12, 5, 'Eligible');
   
- SELECT * FROM households 
+INSERT INTO household_barrier_log (household_id, opportunity_id, access_status)
+VALUES (8, 2, 'Eligible');
+
+SELECT * FROM household_barrier_log;
+
+UPDATE household_barrier_log
+SET access_status = 'Eligible'
+WHERE log_id = 7;
+
+UPDATE household_barrier_log
+SET access_status = 'Eligible'
+WHERE log_id = 7; 
+
+DELETE FROM household_barrier_log
+WHERE log_id = 7;
